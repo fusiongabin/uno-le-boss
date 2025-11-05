@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO Online - La Totale</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <h1>UNO Online</h1>
+        <div class="game-info">
+            <div class="current-player" id="currentPlayerInfo">Tour de : <span id="currentPlayerName">...</span></div>
+            <div class="game-direction" id="gameDirection">Sens : ➡️</div>
+        </div>
+        <div class="opponents" id="opponents"></div>
+        <div class="play-area">
+            <div class="draw-pile" id="drawPile">🃏 Pioche</div>
+            <div class="discard-pile" id="discardPile"></div>
+        </div>
+        <div class="player">
+            <div class="hand" id="playerHand"></div>
+            <div class="player-controls">
+                <button id="unoButton" class="uno-button">UNO !</button>
+                <div class="player-info">
+                    <input type="text" id="playerName" placeholder="Ton pseudo">
+                    <button id="changeName">Changer</button>
+                </div>
+            </div>
+        </div>
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Tape ton message...">
+                <button id="sendMessage">Envoyer</button>
+            </div>
+        </div>
+    </div>
+    <audio id="drawSound" src="sounds/draw.mp3"></audio>
+    <audio id="unoSound" src="sounds/uno.mp3"></audio>
+    <audio id="winSound" src="sounds/win.mp3"></audio>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
